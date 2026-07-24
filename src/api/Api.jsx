@@ -8,10 +8,10 @@ import { useCallback } from "react";
 // this falls back to localhost, which only works when frontend and backend run
 // on the same machine (local dev) — an installed PWA/APK on a phone has no
 // backend of its own, so VITE_API_URL MUST be set before building for real use.
-const API = import.meta.env.VITE_API_URL || "http://localhost:8766";
+const API = import.meta.env.VITE_API_URL || "https://forex-api-i32h.onrender.com";
 
 // wss:// when the API is https://, ws:// when it's http:// — always in sync with API.
-const WS_BASE = API.replace(/^http/, "ws");
+const WS_BASE = API.replace(/^https/, "wss");
 
 function useApi(token, onUnauthorized) {
   const req = useCallback(async (method, path, body) => {
